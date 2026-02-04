@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Shield Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="fire-container">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="auth-card" id="authCard">
+        <div class="step active" id="step1">
+            <div class="icon">👤</div>
+            <h2>Identity</h2>
+            <input type="text" placeholder="Access ID" required>
+            <input type="password" placeholder="Passcode" required>
+            <button onclick="nextStep(2)">Initialize</button>
+        </div>
+
+        <div class="step" id="step2">
+            <div class="icon">🛡️</div>
+            <h2>Verification</h2>
+            <div class="captcha-box">
+                <span id="captchaCode"></span>
+                <span class="refresh" onclick="generateCaptcha()">🔄</span>
+            </div>
+            <input type="text" id="captchaInput" placeholder="Enter sequence">
+            <button onclick="validateCaptcha()">Verify Human</button>
+        </div>
+
+        <div class="step" id="step3">
+            <div class="icon">🔑</div>
+            <h2>Neural Key</h2>
+            <div class="otp-grid">
+                <input type="text" maxlength="1" class="otp">
+                <input type="text" maxlength="1" class="otp">
+                <input type="text" maxlength="1" class="otp">
+                <input type="text" maxlength="1" class="otp">
+            </div>
+            <button onclick="finish()">Finalize Access</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

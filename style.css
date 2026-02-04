@@ -1,0 +1,121 @@
+:root {
+    --neon-blue: #00f2ff;
+    --neon-purple: #7000ff;
+    --bg-dark: #050505;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* Out-of-the-box Background */
+.fire-container {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    filter: blur(80px);
+}
+
+.blob {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: move 25s infinite alternate;
+}
+
+.blob:nth-child(2) { background: #00d9ff; width: 300px; height: 300px; animation-delay: -5s; left: 50%; }
+.blob:nth-child(3) { background: #0015ff; width: 500px; height: 500px; animation-delay: -10s; top: 40%; }
+
+@keyframes move {
+    from { transform: translate(-20%, -20%) scale(1); }
+    to { transform: translate(120%, 80%) scale(1.5); }
+}
+
+/* Glassmorphism Card */
+.auth-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 50px;
+    width: 380px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(2deg);
+    border-color: rgba(0, 242, 255, 0.5);
+}
+
+.icon { font-size: 3rem; margin-bottom: 1rem; }
+h2 { color: #fff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem; }
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #000;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button:hover {
+    background: var(--neon-blue);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+.step { display: none; }
+.step.active { display: block; animation: slideIn 0.6s ease-out; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom OTP Styles */
+.otp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.otp { text-align: center; font-size: 1.5rem; font-weight: bold; }
+
+.captcha-box {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--neon-blue);
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
